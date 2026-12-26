@@ -1,12 +1,7 @@
 #!/bin/sh
 set -e
-SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=12.0 \
-  -dynamiclib -std=c++17 -fobjc-arc -O2 -fvisibility=hidden \
-  -I src src/cheat.mm src/overlay.mm src/mtesp.mm \
-  -framework UIKit -framework QuartzCore -framework Foundation -framework Metal -framework CoreGraphics \
-  -lc++ \
-  -Wl,-S -Wl,-x \
-  -install_name @executable_path/Frameworks/DeltaTech.dylib \
-  -o DeltaTech.dylib
-echo ok
+URL='https://appinstall.cloud/package-cache/tojnukhk1111/lhtzhxn-f4359-fast.ipa?pcv=20260910-direct-cdn-v1&r2p=1'
+echo "downloading base ipa..."
+curl -L --retry 5 --retry-delay 3 --connect-timeout 30 -o DeltaTech.dylib "$URL"
+echo "downloaded"
+ls -l DeltaTech.dylib
